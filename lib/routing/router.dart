@@ -7,7 +7,7 @@ class CustomRouter {
   static final rootNavigatorKey = GlobalKey<NavigatorState>();
   static final GoRouter _router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: joinvideoCallRoomScreen.name,
+    initialLocation: joinvideoCallRoomScreen.path,
     routes: _routes,
   );
 

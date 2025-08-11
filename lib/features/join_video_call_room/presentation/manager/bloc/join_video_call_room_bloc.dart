@@ -1,4 +1,6 @@
 
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:stream_video/stream_video.dart';
@@ -20,9 +22,12 @@ class JoinVideoCallRoomBloc extends Bloc<JoinVideoCallRoomEvent, JoinVideoCallRo
     emit(JoinVideoCallRoomLoading());
 
     try {
+          await StreamVideoService.init();
       emit(JoinVideoCallRoomJoined(streamVideoService.call));
     } catch (e) {
+      log('Occur Error: ${e.toString()}');
       emit(JoinVideoCallRoomError(e.toString()));
+      
     }
   }
 

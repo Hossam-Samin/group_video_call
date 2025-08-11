@@ -29,6 +29,7 @@ class JoinVideoCallScreen extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           } else if (state is JoinVideoCallRoomJoined) {
             return Scaffold(
+              backgroundColor: Colors.white,
               body: Column(
                 children: [
                   Expanded(

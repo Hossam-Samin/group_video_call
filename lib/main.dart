@@ -7,13 +7,13 @@ import 'package:task_webrtc_guitara/core/helpers/bloc_observer.dart';
 import 'package:task_webrtc_guitara/generated/l10n.dart';
 import 'package:task_webrtc_guitara/routing/router.dart';
 import 'core/helpers/shared_prefrences_helper.dart';
+import 'core/services/video_stream_service.dart';
 
 void main()async {
    WidgetsFlutterBinding.ensureInitialized();
    await di.init();
    Bloc.observer = MyBlocObserver();
     await SharedPreferencesHelper.init();
-    // await StreamVideoService.init();
   runApp(const MyApp());
 }
 
